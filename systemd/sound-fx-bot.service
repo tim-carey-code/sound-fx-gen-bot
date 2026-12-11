@@ -1,0 +1,20 @@
+[Unit]
+Description=sound-fx-bot: Telegram sound-effect generator (Stable Audio Open Small, local CUDA)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=tim
+WorkingDirectory=/home/tim/Projects/sound-fx-bot
+EnvironmentFile=/home/tim/Projects/sound-fx-bot/.env
+Environment=RUST_LOG=info
+ExecStart=/home/tim/Projects/sound-fx-bot/target/release/sound-fx-bot
+Restart=on-failure
+RestartSec=5s
+
+# The model lives in the HF cache; make sure systemd can see it.
+Environment=HF_HOME=%h/.cache/huggingface
+
+[Install]
+WantedBy=multi-user.target

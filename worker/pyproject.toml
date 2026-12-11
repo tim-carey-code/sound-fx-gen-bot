@@ -1,0 +1,15 @@
+[project]
+name = "sfx-worker"
+version = "0.1.0"
+description = "Stable Audio Open Small inference worker for sound-fx-bot"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+    "stable-audio-tools==0.0.20",
+    # model creation imports lora callbacks which need pytorch_lightning
+    "pytorch-lightning==2.5.5",
+    "soundfile>=0.12",
+    # PyWavelets 1.4.1 (pinned by stable-audio-tools) is numpy 1 ABI only
+    "numpy>=1.26,<2",
+    # transformers 5.x may break the T5 conditioner; stay on 4.x
+    "transformers>=4.40,<5",
+]

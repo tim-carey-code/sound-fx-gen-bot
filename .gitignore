@@ -1,0 +1,7 @@
+/target
+/.env
+/config.toml
+/worker/.venv
+/worker/__pycache__
+*.wav
+*.mp3

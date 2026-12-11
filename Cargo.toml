@@ -1,0 +1,22 @@
+[package]
+name = "sound-fx-bot"
+version = "0.1.0"
+edition = "2021"
+description = "Telegram group bot that generates sound effects locally with Stable Audio Open Small on CUDA"
+
+[dependencies]
+anyhow = "1"
+dotenvy = "0.15"
+futures = "0.3"
+tempfile = "3"
+teloxide = { version = "0.17", features = ["macros"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "process", "sync", "time", "io-util"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uuid = { version = "1", features = ["v4"] }
+
+[profile.release]
+lto = "thin"
